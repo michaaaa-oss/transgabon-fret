@@ -39,7 +39,7 @@ class Expedition
     private ?Agence $agence = null;
 
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?Vehicule $vehicule = null;
 
     #[ORM\ManyToOne]
