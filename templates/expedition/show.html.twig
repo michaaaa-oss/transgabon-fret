@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>{{ e.numeroSuivi }}</h1>
+{% for message in app.flashes('erreur') %}
+    <div class="alert alert-danger">{{ message }}</div>
+{% endfor %}
+
+<p>Client : {{ e.client.nom }}<br>
+Agence : {{ e.agence.nom }}<br>
+Destination : {{ e.tarif.destination }}<br>
+Poids : {{ e.poidsKg }} kg<br>
+Prix : {{ e.prix }} FCFA<br>
+Véhicule : {{ e.vehicule ? e.vehicule.immatriculation : 'non affecté' }}<br>
+Statut : <strong>{{ e.statut }}</strong></p>
+
+{% if is_granted('ROLE_AGENT') %}
+    {% if e.statut == 'enregistree' %}
+    <form method="post" action="{{ path('app_expedition_vehicule', {id: e.id}) }}" class="d-flex gap-2 mb-3">
+        <input type="hidden" name="_token" value="{{ csrf_token('vehicule' ~ e.id) }}">
+        <select name="vehicule" class="form-select">
+            {% for v in vehicules %}
+                <option value="{{ v.id }}">{{ v.immatriculation }} ({{ v.capaciteKg }} kg)</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-secondary">Affecter</button>
+    </form>
+    {% endif %}
+    {% if suivant %}
+    <form method="post" action="{{ path('app_expedition_statut', {id: e.id}) }}" class="mb-3">
+        <input type="hidden" name="_token" value="{{ csrf_token('statut' ~ e.id) }}">
+        <button class="btn btn-primary">Passer à : {{ suivant }}</button>
+    </form>
+    {% endif %}
+{% endif %}
+
+<h2>Historique</h2>
+<ul>
+{% for h in e.historiqueStatuts %}
+    <li>{{ h.dateChangement|date('d/m/Y H:i') }} : {{ h.statut }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

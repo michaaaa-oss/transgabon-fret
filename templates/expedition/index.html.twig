@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Expéditions</h1>
+{% if is_granted('ROLE_AGENT') %}
+    <a class="btn btn-primary mb-3" href="{{ path('app_expedition_new') }}">Nouvelle expédition</a>
+{% endif %}
+<div class="table-responsive">
+<table class="table">
+    <tr><th>Numéro</th><th>Destination</th><th>Statut</th><th></th></tr>
+    {% for e in expeditions %}
+    <tr>
+        <td>{{ e.numeroSuivi }}</td>
+        <td>{{ e.tarif.destination }}</td>
+        <td>{{ e.statut }}</td>
+        <td><a href="{{ path('app_expedition_show', {id: e.id}) }}">Voir</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Aucune expédition.</td></tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}
