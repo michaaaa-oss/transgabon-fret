@@ -1,0 +1,8 @@
+utilisateur (id PK, email unique, password, roles, nom)
+client (id PK, nom, telephone, adresse, utilisateur_id FK)
+agence (id PK, nom, ville)
+vehicule (id PK, immatriculation unique, capacite_kg)
+tarif (id PK, destination, prix_base, prix_par_kg)
+expedition (id PK, numero_suivi unique, poids_kg, prix, statut, date_creation,
+            client_id FK, agence_id FK, vehicule_id FK, tarif_id FK)
+historique_statut (id PK, statut, date_changement, expedition_id FK)
