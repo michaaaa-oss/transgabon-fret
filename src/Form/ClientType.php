@@ -19,9 +19,10 @@ class ClientType extends AbstractType
             ->add('adresse')
             ->add('utilisateur', EntityType::class, [
                 'class' => Utilisateur::class,
-                'choice_label' => 'id',
+                'choice_label' => 'email',
+                'required' => false,
             ])
-        ;
+        ;      
     }
 
     public function configureOptions(OptionsResolver $resolver): void
