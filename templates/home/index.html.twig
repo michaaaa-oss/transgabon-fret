@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Suivi des expéditions</h1>
+    {% if app.user %}
+        <p>Bienvenue {{ app.user.nom }}.</p>
+    {% else %}
+        <p>Connectez-vous pour accéder à votre espace.</p>
+    {% endif %}
+{% endblock %}
