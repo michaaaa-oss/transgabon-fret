@@ -3,7 +3,7 @@
 {% block title %}Agence index{% endblock %}
 
 {% block body %}
-    <h1>Agence index</h1>
+    <h1>Agence : liste</h1>
 
     <table class="table">
         <thead>
@@ -11,7 +11,7 @@
                 <th>Id</th>
                 <th>Nom</th>
                 <th>Ville</th>
-                <th>actions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -21,17 +21,17 @@
                 <td>{{ agence.nom }}</td>
                 <td>{{ agence.ville }}</td>
                 <td>
-                    <a href="{{ path('app_agence_show', {'id': agence.id}) }}">show</a>
-                    <a href="{{ path('app_agence_edit', {'id': agence.id}) }}">edit</a>
+                    <a href="{{ path('app_agence_show', {'id': agence.id}) }}">Voir</a>
+                    <a href="{{ path('app_agence_edit', {'id': agence.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="4">no records found</td>
+                <td colspan="4">Aucun élément</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_agence_new') }}">Create new</a>
+    <a href="{{ path('app_agence_new') }}">Ajouter</a>
 {% endblock %}

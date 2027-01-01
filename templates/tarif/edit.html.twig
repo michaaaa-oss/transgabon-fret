@@ -3,11 +3,11 @@
 {% block title %}Edit Tarif{% endblock %}
 
 {% block body %}
-    <h1>Edit Tarif</h1>
+    <h1>Modifier : Tarif</h1>
 
-    {{ include('tarif/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('tarif/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 
-    <a href="{{ path('app_tarif_index') }}">back to list</a>
+    <a href="{{ path('app_tarif_index') }}">Retour à la liste</a>
 
     {{ include('tarif/_delete_form.html.twig') }}
 {% endblock %}

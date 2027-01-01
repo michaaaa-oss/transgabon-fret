@@ -3,7 +3,7 @@
 {% block title %}Tarif index{% endblock %}
 
 {% block body %}
-    <h1>Tarif index</h1>
+    <h1>Tarif : liste</h1>
 
     <table class="table">
         <thead>
@@ -12,7 +12,7 @@
                 <th>Destination</th>
                 <th>PrixBase</th>
                 <th>PrixParKg</th>
-                <th>actions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -23,17 +23,17 @@
                 <td>{{ tarif.prixBase }}</td>
                 <td>{{ tarif.prixParKg }}</td>
                 <td>
-                    <a href="{{ path('app_tarif_show', {'id': tarif.id}) }}">show</a>
-                    <a href="{{ path('app_tarif_edit', {'id': tarif.id}) }}">edit</a>
+                    <a href="{{ path('app_tarif_show', {'id': tarif.id}) }}">Voir</a>
+                    <a href="{{ path('app_tarif_edit', {'id': tarif.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="5">Aucun élément</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_tarif_new') }}">Create new</a>
+    <a href="{{ path('app_tarif_new') }}">Ajouter</a>
 {% endblock %}
