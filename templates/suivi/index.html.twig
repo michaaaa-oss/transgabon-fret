@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Suivre un colis</h1>
+<form method="get" class="d-flex gap-2 mb-3">
+    <input class="form-control" name="numero" value="{{ numero }}" placeholder="Numéro de suivi" required>
+    <button class="btn btn-primary">Rechercher</button>
+</form>
+
+{% if e %}
+    <p>Statut : <strong>{{ e.statut }}</strong></p>
+    <ul>
+    {% for h in e.historiqueStatuts %}
+        <li>{{ h.dateChangement|date('d/m/Y H:i') }} : {{ h.statut }}</li>
+    {% endfor %}
+    </ul>
+{% elseif numero %}
+    <div class="alert alert-warning">Aucune expédition avec ce numéro.</div>
+{% endif %}
+{% endblock %}

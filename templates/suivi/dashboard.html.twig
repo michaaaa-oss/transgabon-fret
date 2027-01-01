@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Tableau de bord</h1>
+{% for titre, donnees in {'Par statut': parStatut, 'Par agence': parAgence} %}
+    <h2>{{ titre }}</h2>
+    <table class="table">
+    {% for nom, total in donnees %}
+        <tr><td>{{ nom }}</td><td>{{ total }}</td></tr>
+    {% endfor %}
+    </table>
+{% endfor %}
+{% endblock %}
