@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Utilisateurs</h1>
+{% for message in app.flashes('erreur') %}
+    <div class="alert alert-danger">{{ message }}</div>
+{% endfor %}
+<a class="btn btn-primary mb-3" href="{{ path('app_utilisateur_new') }}">Nouvel utilisateur</a>
+<div class="table-responsive">
+<table class="table">
+{% for u in utilisateurs %}
+    <tr>
+        <td>{{ u.nom }}</td>
+        <td>{{ u.email }}</td>
+        <td><a href="{{ path('app_utilisateur_edit', {id: u.id}) }}">Modifier</a></td>
+        <td>
+            <form method="post" action="{{ path('app_utilisateur_delete', {id: u.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ u.id) }}">
+                <button class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

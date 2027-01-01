@@ -38,4 +38,9 @@ class TarificationServiceTest extends TestCase
         $this->expectException(\DomainException::class);
         (new TarificationService())->verifierCapacite($vehicule, 900, 101);
     }
+        public function testPoidsNegatifRefuse(): void
+    {
+        $this->expectException(\DomainException::class);
+        (new TarificationService())->calculerPrix($this->tarif(), -5);
+    }
 }

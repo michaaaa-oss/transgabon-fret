@@ -21,7 +21,8 @@
             <a class="text-white" href="{{ path('app_expedition_index') }}">Expéditions</a>
         {% endif %}
         {% if is_granted('ROLE_ADMIN') %}
-            <div class="d-flex gap-3">
+	<div class="d-flex flex-wrap gap-3">
+               <a class="text-white" href="{{ path('app_utilisateur_index') }}">Utilisateurs</a>
                 <a class="text-white" href="{{ path('app_agence_index') }}">Agences</a>
                 <a class="text-white" href="{{ path('app_vehicule_index') }}">Véhicules</a>
                 <a class="text-white" href="{{ path('app_tarif_index') }}">Tarifs</a>
